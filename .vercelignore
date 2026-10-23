@@ -1,0 +1,7 @@
+# Local-only material: never upload to Vercel
+audit
+.taste-skill
+.next
+node_modules
+*.md
+!README.md

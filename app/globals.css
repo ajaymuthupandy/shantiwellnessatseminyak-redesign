@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sand: #efeee9;
+  --sand-2: #e2dfd7;
+  --ink: #1f1b16;
+  --muted: #5a5345;
+  --olive: #87805e;
+  --olive-deep: #4b4733;
+  --earth: #6c3817;
+  --earth-hover: #552b10;
+
+  --step-xl: clamp(2.25rem, 4.6vw, 5rem);
+  --step-l: clamp(1.875rem, 3vw, 3rem);
+  --step-m: clamp(1.5rem, 1.75vw, 1.75rem);
+  --step-s: clamp(1.0625rem, 1.15vw, 1.1875rem);
+  --step-xs: 0.9375rem;
+
+  --gutter: 12px;
+  --pad: clamp(20px, 3.6vw, 64px);
+  --header: 68px;
+  --section-gap: clamp(20px, 3.6vh, 40px);
+  --footer-h: clamp(168px, 25vh, 250px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sand: var(--sand);
+  --color-sand-2: var(--sand-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-earth: var(--earth);
+  --font-sans: var(--font-marcellus);
+  --font-serif: var(--font-marcellus);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--sand);
+  scroll-padding-top: var(--header);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-marcellus), "Optima", "Candara", serif;
+  font-size: var(--step-s);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--olive);
+  color: var(--sand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--earth);
+  outline-offset: 3px;
+}
+
+.t-xl {
+  font-size: var(--step-xl);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.t-l {
+  font-size: var(--step-l);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.t-m {
+  font-size: var(--step-m);
+  line-height: 1.35;
+}
+.t-s {
+  font-size: var(--step-s);
+  line-height: 1.55;
+}
+.t-xs {
+  font-size: var(--step-xs);
+  line-height: 1.45;
+}
+
+/* Buttons: square, flat, one fill */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0 1.6em;
+  font-size: var(--step-s);
+  background: var(--earth);
+  color: var(--sand);
+  transition:
+    background-color 0.3s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+.btn:hover {
+  background: var(--earth-hover);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+.btn-light {
+  background: var(--sand);
+  color: var(--ink);
+}
+.btn-light:hover {
+  background: #fff;
+}
+
+/* Text links with a drawn underline */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: transparent;
+  transition:
+    text-decoration-color 0.3s var(--ease-out),
+    text-underline-offset 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+/* Bigger touch area for inline links on touch screens, without moving the layout */
+@media (pointer: coarse) {
+  .link {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}
+.link:hover,
+.link:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.18em;
+}
+
+/* Hero gate: final state is the default so the page reads without script */
+.gate-bar {
+  transform-origin: 50% 50%;
+}
+.js .gate-bar {
+  transform: scaleX(0);
+}
+.js .hero-photo {
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+/* Hidden until GSAP reveals; visible without script */
+.js [data-reveal],
+.js [data-hero-in] {
+  opacity: 0;
+}
+.js .hero-line {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .gate-bar {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  .js .hero-photo {
+    clip-path: none;
+  }
+  .js [data-reveal],
+  .js [data-hero-in] {
+    opacity: 1;
+  }
+  .js .hero-line {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Each section is one screen: header + screen = viewport, on desktop-height windows */
+.screen {
+  padding: var(--gutter) var(--gutter) var(--section-gap);
+}
+/* The last screen shares its frame with the footer */
+.screen-last {
+  padding-bottom: var(--gutter);
+}
+@media (min-width: 1024px) and (min-height: 620px) {
+  .screen {
+    height: calc(100svh - var(--header));
+    min-height: 0;
+  }
+  .screen-last {
+    height: calc(100svh - var(--header) - var(--footer-h));
+  }
+  .screen > * {
+    height: 100%;
+  }
+  .site-footer {
+    height: var(--footer-h);
+  }
+}
+
+/* Gallery bento: every cell filled, no dead space */
+.gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(4, 46vw) 58vw;
+  grid-template-areas:
+    "h h"
+    "a b"
+    "a c"
+    "d c"
+    "d e"
+    "f f";
+}
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(190px, 1fr));
+    grid-template-areas:
+      "h a b b"
+      "h a d e"
+      "c f d e";
+  }
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
